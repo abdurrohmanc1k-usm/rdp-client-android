@@ -32,8 +32,8 @@ android {
         applicationId = "br.com.capivapp.rdpclient"
         minSdk = appMinSdk
         targetSdk = 37
-        versionCode = 4
-        versionName = "1.0.3"
+        versionCode = 5
+        versionName = "1.0.4"
         ndk { abiFilters += appAbis }
         externalNativeBuild {
             cmake {
