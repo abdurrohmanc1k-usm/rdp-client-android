@@ -4,6 +4,9 @@ A remote desktop (RDP) client for Android, built on [FreeRDP](https://www.freerd
 Jetpack Compose and Material 3 interface. Phones, tablets and Android desktops (it is the RDP
 client of LineageOS for PCs, and is meant for the Play Store too).
 
+![Saved connections and quick connect.](docs/screenshots/01-connections.png)
+![Checking an unknown computer before connecting.](docs/screenshots/02-certificate.png)
+
 ## Features
 
 - **Connections**: saved computers (name, address, port, user, domain, Remote Desktop Gateway,
