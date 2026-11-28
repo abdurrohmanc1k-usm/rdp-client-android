@@ -264,12 +264,16 @@ class RemoteDesktopView(context: Context, private val session: RdpSession) : Fra
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
         if (!viewport.isReady) return true
-        if (event.isFromSource(InputDevice.SOURCE_MOUSE)) return onMouse(event)
+        if (isMouse(event)) return onMouse(event)
         if (event.actionMasked == MotionEvent.ACTION_DOWN) requestFocus()
         val handled = strategy.onTouch(event)
         if (event.actionMasked == MotionEvent.ACTION_DOWN) focusOnTouch(event)
         return handled
     }
+
+    /** A mouse clicks where it points, whatever the touch mode (a VM's absolute pointer too). */
+    private fun isMouse(event: MotionEvent) =
+        event.isFromSource(InputDevice.SOURCE_MOUSE) || event.getToolType(0) == MotionEvent.TOOL_TYPE_MOUSE
 
     /** Direct touch: where the finger went down; touchpad: the pointer it moves. */
     private fun focusOnTouch(event: MotionEvent) {
@@ -296,6 +300,8 @@ class RemoteDesktopView(context: Context, private val session: RdpSession) : Fra
             MotionEvent.ACTION_BUTTON_PRESS -> button(event.actionButton, down = true)
             MotionEvent.ACTION_BUTTON_RELEASE -> button(event.actionButton, down = false)
             MotionEvent.ACTION_SCROLL -> scroll(event)
+            // Pointers that report no buttons (absolute tablets) never send BUTTON_PRESS.
+            MotionEvent.ACTION_DOWN -> if (event.buttonState == 0) button(MotionEvent.BUTTON_PRIMARY, down = true)
             MotionEvent.ACTION_UP -> releaseButtons(event.buttonState)
         }
         return true
