@@ -1,0 +1,7 @@
+[submodule "external/freerdp"]
+	path = external/freerdp
+	url = https://github.com/mateusseiboth/FreeRDP.git
+	branch = pc
+[submodule "external/boringssl"]
+	path = external/boringssl
+	url = https://github.com/google/boringssl.git

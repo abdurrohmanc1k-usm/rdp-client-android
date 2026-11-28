@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Images copied from the remote clipboard are shared from here. -->
+<paths>
+    <cache-path name="clipboard" path="clipboard/" />
+</paths>
