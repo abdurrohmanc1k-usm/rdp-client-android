@@ -138,6 +138,9 @@
     <string name="pref_full_screen_hint">Hide the status and navigation bars in sessions.</string>
     <string name="pref_haptics">Vibrate on long press</string>
     <string name="pref_haptics_hint">When a long press makes a right click.</string>
+    <string name="section_advanced">Advanced</string>
+    <string name="pref_h264">H.264 video (experimental)</string>
+    <string name="pref_h264_hint">Uses less data. If the session stays blank, turn it off.</string>
     <string name="section_certificates">Trusted computers</string>
     <string name="certificates_empty">No trusted certificates yet.</string>
     <string name="certificate_expires">Valid until %1$s</string>

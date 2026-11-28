@@ -129,6 +129,9 @@
     <string name="pref_full_screen_hint">Ocultar as barras de status e de navegação nas sessões.</string>
     <string name="pref_haptics">Vibrar ao tocar e segurar</string>
     <string name="pref_haptics_hint">Quando tocar e segurar faz um clique com o botão direito.</string>
+    <string name="section_advanced">Avançado</string>
+    <string name="pref_h264">Vídeo H.264 (experimental)</string>
+    <string name="pref_h264_hint">Usa menos dados. Se a sessão ficar em branco, desligue.</string>
     <string name="section_certificates">Computadores confiáveis</string>
     <string name="certificates_empty">Nenhum certificado confiável ainda.</string>
     <string name="certificate_expires">Válido até %1$s</string>

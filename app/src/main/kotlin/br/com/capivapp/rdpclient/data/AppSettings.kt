@@ -12,6 +12,8 @@ data class Preferences(
     val haptics: Boolean = true,
     /** Material You: the wallpaper's colors instead of the brand's. */
     val wallpaperColors: Boolean = false,
+    /** Offer H.264 to servers. Off: Android's software H.264 decoder holds pictures back. */
+    val experimentalH264: Boolean = false,
 )
 
 class AppSettings(context: Context) {
@@ -28,6 +30,7 @@ class AppSettings(context: Context) {
             .putBoolean(FULL_SCREEN, next.fullScreen)
             .putBoolean(HAPTICS, next.haptics)
             .putBoolean(WALLPAPER_COLORS, next.wallpaperColors)
+            .putBoolean(EXPERIMENTAL_H264, next.experimentalH264)
             .apply()
     }
 
@@ -36,6 +39,7 @@ class AppSettings(context: Context) {
         fullScreen = prefs.getBoolean(FULL_SCREEN, true),
         haptics = prefs.getBoolean(HAPTICS, true),
         wallpaperColors = prefs.getBoolean(WALLPAPER_COLORS, false),
+        experimentalH264 = prefs.getBoolean(EXPERIMENTAL_H264, false),
     )
 
     private companion object {
@@ -43,5 +47,6 @@ class AppSettings(context: Context) {
         const val FULL_SCREEN = "full_screen"
         const val HAPTICS = "haptics"
         const val WALLPAPER_COLORS = "wallpaper_colors"
+        const val EXPERIMENTAL_H264 = "experimental_h264"
     }
 }

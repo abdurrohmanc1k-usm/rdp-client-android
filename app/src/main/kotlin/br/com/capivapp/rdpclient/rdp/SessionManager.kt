@@ -53,7 +53,8 @@ class SessionManager(private val app: PonteApp) : RdpSession.Listener {
             configPath = app.certificates.configPath.absolutePath,
             clientName = clientName(app),
             keyboardLayout = KeyboardLayouts.current(app),
-            hasH264 = hasH264,
+            // The connection's own H.264 option applies only when the app wide switch is on.
+            hasH264 = hasH264 && app.settings.preferences.value.experimentalH264,
             password = CredentialVault.decrypt(connection.passwordSecret),
             gatewayPassword = CredentialVault.decrypt(connection.gateway.passwordSecret),
         )

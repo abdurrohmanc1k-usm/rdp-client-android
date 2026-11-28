@@ -66,6 +66,23 @@ private val SWITCHES = listOfNotNull(
     PreferenceSwitch(R.string.pref_haptics, R.string.pref_haptics_hint, { it.haptics }, { p, v -> p.copy(haptics = v) }),
 )
 
+private val ADVANCED_SWITCHES = listOf(
+    PreferenceSwitch(R.string.pref_h264, R.string.pref_h264_hint, { it.experimentalH264 }, { p, v -> p.copy(experimentalH264 = v) }),
+)
+
+@Composable
+private fun SwitchRows(switches: List<PreferenceSwitch>, prefs: Preferences, onChange: ((Preferences) -> Preferences) -> Unit) {
+    switches.forEach { item ->
+        Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(item.label), style = MaterialTheme.typography.bodyLarge)
+                Text(stringResource(item.hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Switch(checked = item.read(prefs), onCheckedChange = { value -> onChange { item.write(it, value) } })
+        }
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PageScaffold(vm: HomeViewModel, title: Int, content: @Composable () -> Unit) {
@@ -106,17 +123,8 @@ fun SettingsScreen(vm: HomeViewModel) {
     LaunchedEffect(Unit) { app.certificates.refresh() }
 
     PageScaffold(vm, R.string.title_settings) {
-        Card(R.string.section_app_prefs) {
-            SWITCHES.forEach { item ->
-                Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(stringResource(item.label), style = MaterialTheme.typography.bodyLarge)
-                        Text(stringResource(item.hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    Switch(checked = item.read(prefs), onCheckedChange = { value -> app.settings.update { item.write(it, value) } })
-                }
-            }
-        }
+        Card(R.string.section_app_prefs) { SwitchRows(SWITCHES, prefs, app.settings::update) }
+        Card(R.string.section_advanced) { SwitchRows(ADVANCED_SWITCHES, prefs, app.settings::update) }
         Card(R.string.section_certificates) {
             if (trusted.isEmpty()) {
                 Text(stringResource(R.string.certificates_empty), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

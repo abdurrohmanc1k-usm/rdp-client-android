@@ -17,9 +17,11 @@ client of LineageOS for PCs, and is meant for the Play Store too).
 - **Display**: the remote desktop follows the window size (display control channel), or a fixed
   size scaled to fit or shown at actual size; pinch to zoom in touchpad mode; full screen;
   several sessions at once, each in its own window (document task). Graphics go through the RDP
-  graphics pipeline (GFX) with H.264 (AVC420 and AVC444) decoded by Android MediaCodec through
-  FreeRDP's MediaCodec backend, falling back to RemoteFX progressive, ClearCodec and planar when
-  the device has no H.264 decoder or the user turns it off.
+  graphics pipeline (GFX) with RemoteFX progressive, ClearCodec and planar. H.264 (AVC420 and
+  AVC444, decoded by Android MediaCodec through FreeRDP's MediaCodec backend) is off by default:
+  Settings > Advanced > H.264 video (experimental) turns it on, and each connection can still
+  turn it off. Android's software H.264 decoder holds pictures back; late pictures are drawn
+  whole, but some sessions still stayed blank.
 - **Input**: physical keyboards send PC scancodes from the Linux key code of each key, so every
   layout works (the remote layout is set from the device language); Windows key, AltGr, Pause,
   media keys; Ctrl+Alt+Del in the toolbar. Mouse with left, right, middle, back and forward
@@ -90,7 +92,8 @@ targetSdk 37.
   [mateusseiboth/FreeRDP](https://github.com/mateusseiboth/FreeRDP) (FreeRDP 3.33.1 plus
   BoringSSL support and the Android server build). BoringSSL is upstream
   (`external/boringssl`), pinned to the revision Android 17 ships.
-- H.264 needs a `video/avc` decoder in MediaCodec; the app asks for H.264 only when one exists.
+- H.264 needs a `video/avc` decoder in MediaCodec and the experimental switch; the app asks for
+  H.264 only when both are there.
 - Android does not tell apps the layout of a physical keyboard, so the remote keyboard layout
   comes from the device language. Scancodes are positions, so the remote layout should match the
   keyboard in use.
