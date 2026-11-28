@@ -1,4 +1,4 @@
-# Ponte
+# CapivaRDP
 
 A remote desktop (RDP) client for Android, built on [FreeRDP](https://www.freerdp.com/) with a
 Jetpack Compose and Material 3 interface. Phones, tablets and Android desktops (it is the RDP
@@ -36,8 +36,9 @@ client of LineageOS for PCs, and is meant for the Play Store too).
   drops, a reconnect button when a session ends with an error, a session details overlay
   (resolution, codec, frame rate, traffic) and a foreground service notification while sessions
   are open.
-- **Play Store ready**: Material You colors, light and dark, tablet and desktop layouts, adaptive
-  and themed icon, no tracking. Privacy policy and store texts are in `docs/`.
+- **Play Store ready**: CapivApp brand colors in light and dark (Material 3, AA contrast) with
+  Material You as an option, tablet and desktop layouts, the CapivApp mascot as adaptive and
+  themed icon, no tracking. Privacy policy and store texts are in `docs/`.
 
 ## How it works
 
@@ -79,7 +80,8 @@ same. The Gradle and Kotlin daemons are limited to 1.5 GB and the native build t
 Release signing: create `keystore.properties` (not committed) with `storeFile`, `storePassword`,
 `keyAlias` and `keyPassword`.
 
-ABIs: arm64-v8a, x86_64 and armeabi-v7a. minSdk 26, targetSdk 37.
+Application ID `br.com.capivapp.rdpclient`. ABIs: arm64-v8a, x86_64 and armeabi-v7a. minSdk 26,
+targetSdk 37.
 
 ## Notes
 
@@ -103,6 +105,8 @@ ABIs: arm64-v8a, x86_64 and armeabi-v7a. minSdk 26, targetSdk 37.
 - Android Jetpack (Compose, Material 3, Activity, Lifecycle, Core) and Kotlin coroutines and
   serialization, Apache License 2.0.
 - Material Symbols icons by Google, Apache License 2.0.
+- The capybara mascot and the brand colors are CapivApp's (`docs/brand/`; `make-assets.sh`
+  renders the launcher icon layers and the store graphics from it).
 - AOSP and LineageOS, where the app ships as the system RDP client of LineageOS for PCs.
 
-Ponte itself is licensed under the Apache License 2.0.
+CapivaRDP itself is licensed under the Apache License 2.0.

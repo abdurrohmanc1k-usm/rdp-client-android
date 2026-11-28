@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- CapivApp brand: deep indigo base, purple and blue-violet, orange accents. -->
 <resources>
-    <color name="window_background">#FFEDEDF4</color>
-    <color name="icon_background">#FF1E4D96</color>
-    <color name="icon_background_end">#FF2F7BC4</color>
+    <color name="brand_base">#FF201050</color>
+    <color name="brand_base_deep">#FF200060</color>
+    <color name="brand_purple">#FF3000A0</color>
+    <color name="brand_violet">#FF2020C0</color>
+    <color name="brand_orange">#FFF0A030</color>
+    <color name="brand_orange_dark">#FFE06020</color>
+    <color name="icon_background">#FF201050</color>
+    <color name="icon_background_center">#FF2E1A78</color>
+    <color name="window_background">#FFF2EDFA</color>
 </resources>

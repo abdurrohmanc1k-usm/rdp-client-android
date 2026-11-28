@@ -1,5 +1,5 @@
 /*
- * Ponte: clipboard both ways over cliprdr. Text travels as CF_UNICODETEXT, images as CF_DIB; the
+ * CapivaRDP: clipboard both ways over cliprdr. Text travels as CF_UNICODETEXT, images as CF_DIB; the
  * app turns DIBs into bitmaps and back (ClipboardBridge.kt).
  *
  * When the server announces new content we fetch it right away and hand it to the app, which

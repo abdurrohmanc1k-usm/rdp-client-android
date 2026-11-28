@@ -1,5 +1,5 @@
 /*
- * Ponte: one remote session. FreeRDP's client context, its connection thread and the callbacks
+ * CapivaRDP: one remote session. FreeRDP's client context, its connection thread and the callbacks
  * FreeRDP makes while connecting (credentials, certificate, channels).
  *
  * SPDX-License-Identifier: Apache-2.0

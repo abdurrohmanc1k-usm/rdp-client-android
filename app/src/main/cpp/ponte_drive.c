@@ -1,5 +1,5 @@
 /*
- * Ponte: drive redirection for folders the user picked with the storage access framework.
+ * CapivaRDP: drive redirection for folders the user picked with the storage access framework.
  *
  * FreeRDP's drive channel works on POSIX paths, which a content:// tree does not have. Drives
  * whose path is "saf:<index>" are served here instead: every file system request (MS-RDPEFS
@@ -494,7 +494,7 @@ static UINT irp_set_information(SafDrive* drive, IRP* irp)
 
 /* ---- volume information ---- */
 
-static const WCHAR VOLUME_LABEL[] = { 'P', 'o', 'n', 't', 'e' };
+static const WCHAR VOLUME_LABEL[] = { 'C', 'a', 'p', 'i', 'v', 'a', 'R', 'D', 'P' };
 static const WCHAR FILE_SYSTEM_NAME[] = { 'F', 'A', 'T', '3', '2' };
 
 typedef BOOL (*VolumeWriter)(wStream* out, UINT64 total, UINT64 free);

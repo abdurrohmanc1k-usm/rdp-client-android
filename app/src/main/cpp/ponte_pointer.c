@@ -1,5 +1,5 @@
 /*
- * Ponte: the remote cursor. FreeRDP decodes each cursor once (New); the app gets its pixels as
+ * CapivaRDP: the remote cursor. FreeRDP decodes each cursor once (New); the app gets its pixels as
  * ARGB ints when the server shows it (Set) and draws it itself, as a pointer icon or an overlay.
  *
  * SPDX-License-Identifier: Apache-2.0

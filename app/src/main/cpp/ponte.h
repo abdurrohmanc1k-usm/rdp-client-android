@@ -1,5 +1,5 @@
 /*
- * Ponte: JNI bridge between the Android app and FreeRDP's client library.
+ * CapivaRDP: JNI bridge between the Android app and FreeRDP's client library.
  *
  * One PonteContext per remote session. FreeRDP runs each session on its own thread
  * (ponte_session.c); the app talks to it through RdpNative's static methods (ponte_jni.c) and

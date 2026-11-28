@@ -1,5 +1,7 @@
 # Play Store listing
 
+Application ID: `br.com.capivapp.rdpclient`.
+
 Category: Tools. Content rating: Everyone. Contains ads: no. In-app purchases: no.
 Data safety: no data collected or shared (see docs/privacy-policy.md). Foreground service type:
 special use, "Keeps open remote desktop sessions connected while their windows are in the
@@ -7,13 +9,13 @@ background", plus microphone when the user turns on the microphone for a connect
 
 ## Português (Brasil)
 
-**Nome:** Ponte: área de trabalho remota
+**Nome:** CapivaRDP: área de trabalho remota
 
 **Descrição curta (até 80 caracteres):**
 Acesse seus computadores Windows pelo celular, tablet ou PC, rápido e seguro.
 
 **Descrição completa:**
-O Ponte leva a área de trabalho do seu computador para o Android. Conecte a computadores Windows
+O CapivaRDP leva a área de trabalho do seu computador para o Android. Conecte a computadores Windows
 e a outros servidores RDP com imagem fluida, som e área de transferência compartilhada.
 
 - Imagem suave com o pipeline gráfico do RDP e vídeo H.264 decodificado pelo hardware do aparelho
@@ -31,20 +33,20 @@ e a outros servidores RDP com imagem fluida, som e área de transferência compa
 - Gateway de Área de Trabalho Remota
 - Autenticação no nível da rede (NLA), TLS e aviso claro ao confiar em um certificado
 - Senhas criptografadas pelo Android Keystore
-- Material You, tema claro e escuro, layouts para celular, tablet e desktop
+- Cores da CapivApp ou do seu papel de parede (Material You), tema claro e escuro, layouts para celular, tablet e desktop
 - Sem anúncios, sem contas, sem rastreamento
 
 Feito com o FreeRDP, software livre.
 
 ## English
 
-**Title:** Ponte: Remote Desktop
+**Title:** CapivaRDP: Remote Desktop
 
 **Short description (up to 80 characters):**
 Reach your Windows computers from your phone, tablet or PC, fast and secure.
 
 **Full description:**
-Ponte brings your computer's desktop to Android. Connect to Windows computers and other RDP
+CapivaRDP brings your computer's desktop to Android. Connect to Windows computers and other RDP
 servers with smooth graphics, sound and a shared clipboard.
 
 - Smooth picture with the RDP graphics pipeline and H.264 video decoded by your device's hardware
@@ -62,12 +64,14 @@ servers with smooth graphics, sound and a shared clipboard.
 - Remote Desktop Gateway
 - Network Level Authentication (NLA), TLS and a clear prompt before trusting a certificate
 - Passwords encrypted by Android Keystore
-- Material You, light and dark themes, layouts for phones, tablets and desktops
+- CapivApp colors or your wallpaper's (Material You), light and dark themes, layouts for phones, tablets and desktops
 - No ads, no accounts, no tracking
 
 Built on FreeRDP, free software.
 
 ## Graphics
 
-- App icon: `docs/store/icon-512.png` (from `docs/store/icon.svg`).
-- Feature graphic (1024 x 500) and screenshots: take them from a session on a tablet and a phone.
+- App icon: `docs/store/icon-512.png`.
+- Feature graphic (1024 x 500): `docs/store/feature-graphic-pt.png` and `feature-graphic-en.png`.
+- All come from the CapivApp mascot (`docs/brand/capivara.png`) through `docs/brand/make-assets.sh`.
+- Screenshots: take them from a session on a tablet and a phone.

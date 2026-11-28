@@ -19,7 +19,7 @@ val keystoreProps = Properties().apply {
 }
 
 android {
-    namespace = "io.github.mateusseiboth.ponte"
+    namespace = "br.com.capivapp.rdpclient"
     // Compose 1.13 needs the 37.1 platform (Android 17 QPR); AGP downloads it when missing.
     compileSdk {
         version = release(37) {
@@ -29,7 +29,7 @@ android {
     ndkVersion = "27.1.12297006"
 
     defaultConfig {
-        applicationId = "io.github.mateusseiboth.ponte"
+        applicationId = "br.com.capivapp.rdpclient"
         minSdk = appMinSdk
         targetSdk = 37
         versionCode = 1

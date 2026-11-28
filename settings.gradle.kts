@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Ponte"
+rootProject.name = "CapivaRDP"
 include(":app")

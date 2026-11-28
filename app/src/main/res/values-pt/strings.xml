@@ -18,7 +18,7 @@
     <string name="message_deleted">%1$s excluída.</string>
     <string name="message_exported">Conexão exportada.</string>
     <string name="message_export_failed">Não foi possível salvar o arquivo. Tente outra pasta.</string>
-    <string name="message_import_failed">Este arquivo não tem uma conexão que o Ponte consiga abrir.</string>
+    <string name="message_import_failed">Este arquivo não tem uma conexão que o CapivaRDP consiga abrir.</string>
 
     <!-- Ações -->
     <string name="action_connect">Conectar</string>
@@ -120,7 +120,9 @@
     <!-- Configurações e sobre -->
     <string name="title_settings">Configurações</string>
     <string name="title_about">Sobre</string>
-    <string name="section_sessions_prefs">Sessões</string>
+    <string name="section_app_prefs">Preferências</string>
+    <string name="pref_wallpaper_colors">Cores do papel de parede</string>
+    <string name="pref_wallpaper_colors_hint">Usar as cores do seu papel de parede no lugar das cores da CapivApp.</string>
     <string name="pref_keep_screen_on">Manter a tela ligada</string>
     <string name="pref_keep_screen_on_hint">Enquanto uma sessão estiver na tela.</string>
     <string name="pref_full_screen">Tela cheia</string>
@@ -131,10 +133,11 @@
     <string name="certificates_empty">Nenhum certificado confiável ainda.</string>
     <string name="certificate_expires">Válido até %1$s</string>
     <string name="about_version">Versão %1$s, FreeRDP %2$s</string>
-    <string name="about_text">O Ponte conecta a computadores Windows e outros servidores de área de trabalho remota.</string>
+    <string name="about_text">O CapivaRDP conecta a computadores Windows e outros servidores de área de trabalho remota.</string>
     <string name="section_privacy">Privacidade</string>
-    <string name="privacy_text">O Ponte não tem anúncios, estatísticas de uso nem contas. Ele só conecta aos computadores que você escolher. Conexões e senhas ficam neste aparelho, com as senhas criptografadas pelo Android Keystore.</string>
+    <string name="privacy_text">O CapivaRDP não tem anúncios, estatísticas de uso nem contas. Ele só conecta aos computadores que você escolher. Conexões e senhas ficam neste aparelho, com as senhas criptografadas pelo Android Keystore.</string>
     <string name="section_credits">Créditos</string>
+    <string name="brand_credits">Mascote e marca da CapivApp.</string>
     <string name="credits_text">Feito com o FreeRDP (Apache License 2.0), do projeto FreeRDP e seus colaboradores, o BoringSSL, do Google, e os componentes Android Jetpack e Material (Apache License 2.0).</string>
 
     <!-- Sessão -->
@@ -159,7 +162,7 @@
     <string name="credentials_gateway_title">Entrar no gateway</string>
     <string name="credentials_save">Lembrar neste aparelho</string>
     <string name="certificate_title">Confira este computador</string>
-    <string name="certificate_text">O Ponte não consegue confirmar a identidade de %1$s. Conecte apenas se confiar neste computador e nesta rede.</string>
+    <string name="certificate_text">O CapivaRDP não consegue confirmar a identidade de %1$s. Conecte apenas se confiar neste computador e nesta rede.</string>
     <string name="certificate_changed_title">A identidade deste computador mudou</string>
     <string name="certificate_changed_text">%1$s agora mostra outro certificado. Se ninguém o trocou, não conecte.</string>
     <string name="certificate_name">Nome</string>

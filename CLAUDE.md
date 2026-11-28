@@ -1,4 +1,4 @@
-# Ponte (rdp-client-android): notes for agents
+# CapivaRDP (rdp-client-android): notes for agents
 
 - Build only through Gradle with the memory limits in `gradle.properties` (JVMs at 1.5 GB, native
   jobs 3), wrapped in `systemd-run --user --scope -p MemoryMax=4G`, and never while

@@ -1,5 +1,5 @@
 /*
- * Ponte: copies what FreeRDP's GDI drew into the app's Surface. The Surface's buffer has the
+ * CapivaRDP: copies what FreeRDP's GDI drew into the app's Surface. The Surface's buffer has the
  * remote desktop's size; the view scales it, so the copy is a plain row by row memcpy of the
  * changed area.
  *
@@ -24,7 +24,10 @@ void ponte_render_init(PonteContext* ctx)
 
 void ponte_render_uninit(PonteContext* ctx)
 {
-	ponte_render_set_window(ctx, NULL);
+	/* The session thread is gone and FreeRDP may have freed the update object already. */
+	if (ctx->window)
+		ANativeWindow_release(ctx->window);
+	ctx->window = NULL;
 	DeleteCriticalSection(&ctx->windowLock);
 }
 

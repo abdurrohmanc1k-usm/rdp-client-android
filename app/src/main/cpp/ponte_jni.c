@@ -1,5 +1,5 @@
 /*
- * Ponte: the JNI surface. RdpNative's static methods land here and forward to the session.
+ * CapivaRDP: the JNI surface. RdpNative's static methods land here and forward to the session.
  *
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -17,7 +17,7 @@
 
 #define TAG CLIENT_TAG("ponte.jni")
 
-#define PACKAGE "io/github/mateusseiboth/ponte/rdp/"
+#define PACKAGE "br/com/capivapp/rdpclient/rdp/"
 
 PonteJni g_ponte = { 0 };
 
@@ -343,7 +343,7 @@ extern JavaVM* jniVm;
  * Called once by RdpNative's initializer, right after the library loads. WinPR already defines
  * JNI_OnLoad, so the setup happens in this explicit entry point instead.
  */
-JNIEXPORT jboolean JNICALL Java_io_github_mateusseiboth_ponte_rdp_RdpNative_init(JNIEnv* env,
+JNIEXPORT jboolean JNICALL Java_br_com_capivapp_rdpclient_rdp_RdpNative_init(JNIEnv* env,
                                                                                jclass native)
 {
 	if ((*env)->GetJavaVM(env, &g_ponte.vm) != JNI_OK)

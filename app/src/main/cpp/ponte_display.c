@@ -1,5 +1,5 @@
 /*
- * Ponte: dynamic resolution. The app asks for the size of its window; once the server offers the
+ * CapivaRDP: dynamic resolution. The app asks for the size of its window; once the server offers the
  * display control channel, the latest request is sent as the monitor layout and the server
  * resizes the desktop (ponte_render_desktop_resize follows).
  *
