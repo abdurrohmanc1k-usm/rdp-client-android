@@ -136,6 +136,9 @@ object RdpErrors {
     val NO_CREDENTIALS = connect(0x1B)
     val HYBRID_REQUIRED = connect(0x1E)
 
+    /** Ours (PONTE_ERROR_ENDED_AFTER_LOGIN): the server closed the session right after it opened. */
+    val ENDED_AFTER_LOGIN = (0x50 shl 16) or 0x01
+
     /** The user (or this app) ended the session: nothing to report. */
     fun isUserEnded(code: Int) = code == 0 || code == CANCELLED || code == LOGOFF_BY_USER
 }

@@ -67,7 +67,7 @@ interface NativeCallbacks {
     fun onConnected(width: Int, height: Int)
     fun onResized(width: Int, height: Int)
     fun onDisconnected(error: Int)
-    fun onReconnecting(attempt: Int)
+    fun onReconnecting(attempt: Int, max: Int)
 
     /** Returns user, domain and password, or null to give up. */
     fun onAuthenticate(reason: Int, user: String?, domain: String?): Array<String>?

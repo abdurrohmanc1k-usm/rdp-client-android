@@ -145,7 +145,7 @@
     <string name="state_connecting">Conectando</string>
     <string name="state_connected">Conectado</string>
     <string name="state_reconnecting">Reconectando</string>
-    <string name="state_reconnecting_attempt">Conexão perdida. Reconectando (tentativa %1$d)</string>
+    <string name="state_reconnecting_attempt">Conexão perdida. Tentando reconectar (%1$d de %2$d)…</string>
     <string name="state_ended">Desconectado</string>
     <string name="disconnect_title">Desconectar de %1$s?</string>
     <string name="ended_title">Sessão encerrada</string>
@@ -171,6 +171,7 @@
     <string name="certificate_fingerprint">Impressão digital (SHA-256)</string>
     <string name="certificate_old_fingerprint">Impressão digital anterior</string>
     <string name="error_generic">A conexão foi encerrada. Tente de novo.</string>
+    <string name="error_ended_after_login">O computador encerrou a sessão logo após o login. Tente de novo mais tarde ou verifique a área de trabalho remota no computador.</string>
     <string name="error_not_found">Computador não encontrado. Confira o nome ou o endereço.</string>
     <string name="error_unreachable">Não foi possível alcançar o computador. Confira se ele está ligado e aceita área de trabalho remota.</string>
     <string name="error_network">A conexão de rede caiu. Reconecte quando a rede voltar.</string>

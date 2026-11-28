@@ -154,7 +154,7 @@
     <string name="state_connecting">Connecting</string>
     <string name="state_connected">Connected</string>
     <string name="state_reconnecting">Reconnecting</string>
-    <string name="state_reconnecting_attempt">Connection lost. Reconnecting (attempt %1$d)</string>
+    <string name="state_reconnecting_attempt">Connection lost. Trying to reconnect (%1$d of %2$d)…</string>
     <string name="state_ended">Disconnected</string>
     <string name="disconnect_title">Disconnect from %1$s?</string>
     <string name="ended_title">Session ended</string>
@@ -180,6 +180,7 @@
     <string name="certificate_fingerprint">Fingerprint (SHA-256)</string>
     <string name="certificate_old_fingerprint">Previous fingerprint</string>
     <string name="error_generic">The connection ended. Try again.</string>
+    <string name="error_ended_after_login">The computer closed the session right after sign-in. Try again later or check the remote desktop on the computer.</string>
     <string name="error_not_found">Computer not found. Check the name or address.</string>
     <string name="error_unreachable">Could not reach the computer. Check that it is on and allows remote desktop.</string>
     <string name="error_network">The network connection dropped. Reconnect when the network is back.</string>

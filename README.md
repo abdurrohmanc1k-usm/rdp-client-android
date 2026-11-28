@@ -33,7 +33,8 @@ client of LineageOS for PCs, and is meant for the Play Store too).
   playback (rdpsnd, AAudio or OpenSL ES); microphone (audin); folders picked with the storage
   access framework shared as drives (served by the app over MS-RDPEFS, see below).
 - **Sessions**: automatic reconnection with the server's auto-reconnect cookie when the network
-  drops, a reconnect button when a session ends with an error, a session details overlay
+  drops (four attempts, waiting 1, 2, 4 and 8 s, with a Cancel button); a server that closes the
+  session within 5 s of opening it gets an error instead of a reconnect loop; a reconnect button when a session ends with an error, a session details overlay
   (resolution, codec, frame rate, traffic) and a foreground service notification while sessions
   are open.
 - **Play Store ready**: CapivApp brand colors in light and dark (Material 3, AA contrast) with

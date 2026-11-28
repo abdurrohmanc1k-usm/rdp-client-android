@@ -17,7 +17,7 @@ sealed interface SessionState {
     data object Idle : SessionState
     data object Connecting : SessionState
     data object Connected : SessionState
-    data class Reconnecting(val attempt: Int) : SessionState
+    data class Reconnecting(val attempt: Int, val max: Int) : SessionState
     data class Ended(val error: Int) : SessionState
 }
 
@@ -257,8 +257,8 @@ class RdpSession(
         }
     }
 
-    override fun onReconnecting(attempt: Int) {
-        stateFlow.value = SessionState.Reconnecting(attempt)
+    override fun onReconnecting(attempt: Int, max: Int) {
+        stateFlow.value = SessionState.Reconnecting(attempt, max)
     }
 
     override fun onAuthenticate(reason: Int, user: String?, domain: String?): Array<String>? {

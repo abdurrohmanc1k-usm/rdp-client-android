@@ -22,6 +22,9 @@
 
 #define PONTE_TAG "Ponte"
 
+/* The server closed the session right after it opened (RdpErrors.ENDED_AFTER_LOGIN in Kotlin). */
+#define PONTE_ERROR_ENDED_AFTER_LOGIN 0x00500001
+
 /* What the app is told when a blocking prompt is answered (certificate, credentials). */
 typedef struct
 {
@@ -106,6 +109,9 @@ typedef struct
 	PonteClipboard clipboard;
 
 	UINT32 reconnectAttempt;
+	UINT64 openedAt;  /* tick of the last (re)connection, for telling a refusal from a drop */
+	UINT32 endError;  /* reported instead of FreeRDP's last error when set */
+	HANDLE stopEvent; /* the app ended the session: no reconnect wait outlives it */
 	volatile LONG frames;
 } PonteContext;
 

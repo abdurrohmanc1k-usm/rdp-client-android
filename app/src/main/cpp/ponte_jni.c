@@ -300,7 +300,7 @@ static BOOL find_callbacks(JNIEnv* env)
 		{ &c->onConnected, "onConnected", "(II)V" },
 		{ &c->onResized, "onResized", "(II)V" },
 		{ &c->onDisconnected, "onDisconnected", "(I)V" },
-		{ &c->onReconnecting, "onReconnecting", "(I)V" },
+		{ &c->onReconnecting, "onReconnecting", "(II)V" },
 		{ &c->onAuthenticate, "onAuthenticate",
 		  "(ILjava/lang/String;Ljava/lang/String;)[Ljava/lang/String;" },
 		{ &c->onVerifyCertificate, "onVerifyCertificate",

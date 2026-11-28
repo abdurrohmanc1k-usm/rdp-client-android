@@ -7,6 +7,7 @@
 #include <string.h>
 
 #include <winpr/string.h>
+#include <winpr/sysinfo.h>
 #include <winpr/thread.h>
 #include <freerdp/addin.h>
 #include <freerdp/channels/channels.h>
@@ -21,6 +22,12 @@
 #include "ponte.h"
 
 #define TAG CLIENT_TAG("ponte.session")
+
+/* Waits before each automatic reconnect after a network drop; the list is also the limit. */
+static const DWORD RECONNECT_DELAYS_MS[] = { 1000, 2000, 4000, 8000 };
+
+/* A session the server closes this soon after it opened was refused, not lost: no reconnect. */
+#define EARLY_DROP_MS 5000
 
 /* Answers of the certificate prompt, as FreeRDP's VerifyCertificateEx expects them. */
 #define PONTE_CERT_REJECT 0
@@ -99,6 +106,7 @@ static BOOL ponte_post_connect(freerdp* instance)
 
 	ctx->connected = TRUE;
 	ctx->reconnectAttempt = 0;
+	ctx->openedAt = GetTickCount64();
 	ctx->fullRedraw = TRUE;
 	ctx->firstFramePending = TRUE;
 	notify(ctx, g_ponte.cb.onConnected, (jint)width, (jint)height);
@@ -208,7 +216,9 @@ static SSIZE_T ponte_retry_dialog(freerdp* instance, const char* what, size_t cu
 	if (delay >= 0)
 	{
 		ctx->reconnectAttempt = (UINT32)current + 1;
-		notify(ctx, g_ponte.cb.onReconnecting, (jint)ctx->reconnectAttempt);
+		notify(ctx, g_ponte.cb.onReconnecting, (jint)ctx->reconnectAttempt,
+		       (jint)freerdp_settings_get_uint32(instance->context->settings,
+		                                         FreeRDP_AutoReconnectMaxRetries));
 	}
 	return delay;
 }
@@ -227,6 +237,9 @@ static BOOL ponte_client_new(freerdp* instance, rdpContext* context)
 
 	if (!InitializeCriticalSectionAndSpinCount(&ctx->layoutLock, 4000))
 		return FALSE;
+	ctx->stopEvent = CreateEventA(NULL, TRUE, FALSE, NULL);
+	if (!ctx->stopEvent)
+		return FALSE;
 	ponte_render_init(ctx);
 	ponte_clipboard_create(ctx);
 	return TRUE;
@@ -238,6 +251,8 @@ static void ponte_client_free(freerdp* instance, rdpContext* context)
 	ponte_clipboard_destroy(ctx);
 	ponte_render_uninit(ctx);
 	DeleteCriticalSection(&ctx->layoutLock);
+	if (ctx->stopEvent)
+		(void)CloseHandle(ctx->stopEvent);
 }
 
 PonteContext* ponte_session_new(JNIEnv* env, jobject callbacks)
@@ -318,6 +333,79 @@ void ponte_session_set_drive_callbacks(JNIEnv* env, PonteContext* ctx, jobject d
 	ctx->drives = drives ? (*env)->NewGlobalRef(env, drives) : NULL;
 }
 
+static BOOL is_stopped(const PonteContext* ctx)
+{
+	return WaitForSingleObject(ctx->stopEvent, 0) == WAIT_OBJECT_0;
+}
+
+/* The server gave no reason (or blamed its graphics): the network, as FreeRDP sees it too. */
+static BOOL is_network_drop(freerdp* instance)
+{
+	const UINT32 info = freerdp_error_info(instance);
+	return (info == ERRINFO_SUCCESS) || (info == ERRINFO_GRAPHICS_SUBSYSTEM_FAILED);
+}
+
+/* Credentials that stopped working or a cancel: trying again cannot help (and retrying a
+ * rejected password only locks the account sooner). */
+static const UINT32 FINAL_ERRORS[] = {
+	FREERDP_ERROR_CONNECT_CANCELLED,          FREERDP_ERROR_CONNECT_LOGON_FAILURE,
+	FREERDP_ERROR_CONNECT_CLIENT_REVOKED,     FREERDP_ERROR_CONNECT_WRONG_PASSWORD,
+	FREERDP_ERROR_CONNECT_ACCESS_DENIED,      FREERDP_ERROR_CONNECT_ACCOUNT_RESTRICTION,
+	FREERDP_ERROR_CONNECT_ACCOUNT_LOCKED_OUT, FREERDP_ERROR_CONNECT_ACCOUNT_EXPIRED,
+	FREERDP_ERROR_CONNECT_NO_OR_MISSING_CREDENTIALS,
+};
+
+static BOOL is_final_error(UINT32 error)
+{
+	for (size_t x = 0; x < ARRAYSIZE(FINAL_ERRORS); x++)
+	{
+		if (FINAL_ERRORS[x] == error)
+			return TRUE;
+	}
+	return FALSE;
+}
+
+/* Reconnects after a network drop, waiting longer each time; FALSE when it gave up or the app
+ * stopped the session. */
+static BOOL reconnect(PonteContext* ctx)
+{
+	freerdp* instance = ctx->common.context.instance;
+	for (size_t x = 0; x < ARRAYSIZE(RECONNECT_DELAYS_MS); x++)
+	{
+		ctx->reconnectAttempt = (UINT32)x + 1;
+		notify(ctx, g_ponte.cb.onReconnecting, (jint)ctx->reconnectAttempt,
+		       (jint)ARRAYSIZE(RECONNECT_DELAYS_MS));
+		if (WaitForSingleObject(ctx->stopEvent, RECONNECT_DELAYS_MS[x]) != WAIT_TIMEOUT)
+			return FALSE;
+		WLog_INFO(TAG, "reconnect attempt %" PRIu32, ctx->reconnectAttempt);
+		if (freerdp_reconnect(instance))
+		{
+			ctx->openedAt = GetTickCount64();
+			return TRUE;
+		}
+		if (is_stopped(ctx) || is_final_error(freerdp_get_last_error(&ctx->common.context)))
+			return FALSE;
+	}
+	WLog_WARN(TAG, "no reconnect after %" PRIuz " attempts", ARRAYSIZE(RECONNECT_DELAYS_MS));
+	return FALSE;
+}
+
+/* The connection broke: reconnect after a network drop, report anything else. */
+static BOOL on_connection_lost(PonteContext* ctx)
+{
+	freerdp* instance = ctx->common.context.instance;
+	if (is_stopped(ctx) || !is_network_drop(instance) ||
+	    is_final_error(freerdp_get_last_error(&ctx->common.context)))
+		return FALSE;
+	if (GetTickCount64() - ctx->openedAt < EARLY_DROP_MS)
+	{
+		WLog_WARN(TAG, "the server closed the session right after it opened");
+		ctx->endError = PONTE_ERROR_ENDED_AFTER_LOGIN;
+		return FALSE;
+	}
+	return reconnect(ctx);
+}
+
 static BOOL run_events(PonteContext* ctx)
 {
 	rdpContext* context = &ctx->common.context;
@@ -329,8 +417,18 @@ static BOOL run_events(PonteContext* ctx)
 		return FALSE;
 	if (freerdp_check_event_handles(context))
 		return TRUE;
-	/* The connection broke: FreeRDP retries with the server's auto-reconnect cookie. */
-	return client_auto_reconnect_ex(context->instance, NULL);
+	return on_connection_lost(ctx);
+}
+
+/* What the app hears when the session ends. */
+static UINT32 get_end_error(PonteContext* ctx)
+{
+	/* Stopped by the app: nothing to report, whatever the connection said before. */
+	if (is_stopped(ctx))
+		return FREERDP_ERROR_CONNECT_CANCELLED;
+	if (ctx->endError)
+		return ctx->endError;
+	return freerdp_get_last_error(&ctx->common.context);
 }
 
 static DWORD WINAPI session_thread(LPVOID arg)
@@ -350,8 +448,8 @@ static DWORD WINAPI session_thread(LPVOID arg)
 			;
 	}
 
-	const UINT32 error = freerdp_get_last_error(context);
-	WLog_INFO(TAG, "session ended: %s", freerdp_get_last_error_name(error));
+	const UINT32 error = get_end_error(ctx);
+	WLog_INFO(TAG, "session ended: 0x%08" PRIx32, error);
 	freerdp_disconnect(instance);
 	notify(ctx, g_ponte.cb.onDisconnected, (jint)error);
 	ponte_release_env(attached);
@@ -370,6 +468,7 @@ void ponte_session_stop(PonteContext* ctx)
 {
 	if (!ctx || !ctx->common.thread)
 		return;
+	(void)SetEvent(ctx->stopEvent);
 	freerdp_abort_connect_context(&ctx->common.context);
 	(void)WaitForSingleObject(ctx->common.thread, INFINITE);
 	(void)CloseHandle(ctx->common.thread);

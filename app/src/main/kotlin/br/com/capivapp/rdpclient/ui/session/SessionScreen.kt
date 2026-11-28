@@ -173,7 +173,7 @@ fun SessionScreen(session: RdpSession, haptics: Boolean, onFullScreen: (Boolean)
                 modifier = Modifier.fillMaxSize(),
             )
 
-            ConnectingOverlay(state, hasFrame, connection.title)
+            ConnectingOverlay(state, hasFrame, connection.title, onCancel = { session.disconnect() })
 
             Column(Modifier.align(Alignment.TopCenter).safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
                 AnimatedVisibility(toolbar, enter = slideInVertically() + fadeIn(), exit = slideOutVertically() + fadeOut()) {
@@ -231,7 +231,7 @@ fun SessionScreen(session: RdpSession, haptics: Boolean, onFullScreen: (Boolean)
 }
 
 @Composable
-private fun ConnectingOverlay(state: SessionState, hasFrame: Boolean, title: String) {
+private fun ConnectingOverlay(state: SessionState, hasFrame: Boolean, title: String, onCancel: () -> Unit) {
     val reconnecting = state as? SessionState.Reconnecting
     val visible = state == SessionState.Idle || state == SessionState.Connecting || reconnecting != null ||
         (state == SessionState.Connected && !hasFrame)
@@ -245,8 +245,12 @@ private fun ConnectingOverlay(state: SessionState, hasFrame: Boolean, title: Str
                 Spacer(Modifier.height(16.dp))
                 CircularProgressIndicator()
                 Spacer(Modifier.height(16.dp))
-                val text = reconnecting?.let { stringResource(R.string.state_reconnecting_attempt, it.attempt) } ?: stringResource(R.string.state_connecting)
+                val text = reconnecting?.let { stringResource(R.string.state_reconnecting_attempt, it.attempt, it.max) } ?: stringResource(R.string.state_connecting)
                 Text(text, style = MaterialTheme.typography.bodyMedium)
+                if (reconnecting != null) {
+                    Spacer(Modifier.height(8.dp))
+                    TextButton(onClick = onCancel) { Text(stringResource(R.string.action_cancel)) }
+                }
             }
         }
     }
@@ -447,6 +451,7 @@ private val ERROR_TEXTS: Map<Int, Int> = mapOf(
     RdpErrors.IDLE_TIMEOUT to R.string.error_idle,
     RdpErrors.LOGON_TIMEOUT to R.string.error_idle,
     RdpErrors.REPLACED_BY_OTHER to R.string.error_replaced,
+    RdpErrors.ENDED_AFTER_LOGIN to R.string.error_ended_after_login,
 )
 
 @Composable
