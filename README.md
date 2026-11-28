@@ -96,6 +96,11 @@ targetSdk 37.
 - Some Android builds keep the Windows (Meta) key for system shortcuts; the extra keys row has a
   Windows key for those.
 
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE). Copyright 2026 Mateus Seiboth. Third-party code keeps its own
+license (see Credits).
+
 ## Credits
 
 - [FreeRDP](https://github.com/FreeRDP/FreeRDP), Apache License 2.0, by the FreeRDP project and
