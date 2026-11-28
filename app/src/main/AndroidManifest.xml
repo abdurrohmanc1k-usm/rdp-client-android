@@ -52,7 +52,7 @@
             android:documentLaunchMode="intoExisting"
             android:exported="false"
             android:theme="@style/Theme.Ponte.Session"
-            android:windowSoftInputMode="adjustNothing" />
+            android:windowSoftInputMode="adjustResize" />
 
         <service
             android:name=".rdp.SessionService"

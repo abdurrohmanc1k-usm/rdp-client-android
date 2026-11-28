@@ -24,9 +24,6 @@ class Viewport {
     var offsetY = 0f
         private set
 
-    /** Pixels the desktop moves up so a point stays above the on-screen keyboard. */
-    var lift = 0f
-
     val scale: Float get() = baseScale() * zoom
     val shownWidth: Float get() = desktopWidth * scale
     val shownHeight: Float get() = desktopHeight * scale
@@ -55,7 +52,7 @@ class Viewport {
         val before = toDesktop(focusX, focusY)
         zoom = (zoom * factor).coerceIn(MIN_ZOOM, MAX_ZOOM)
         offsetX = focusX - before.first * scale
-        offsetY = focusY - before.second * scale + lift
+        offsetY = focusY - before.second * scale
         clamp()
     }
 
@@ -63,6 +60,17 @@ class Viewport {
         offsetX += dx
         offsetY += dy
         clamp()
+    }
+
+    fun setZoom(value: Float) {
+        zoom = value.coerceIn(MIN_ZOOM, MAX_ZOOM)
+        clamp()
+    }
+
+    /** Keeps `scale` in a window that changed size, by zooming; never smaller than fitting. */
+    fun keepScale(scale: Float) {
+        val base = baseScale()
+        if (base > 0f) setZoom(scale / base)
     }
 
     fun resetZoom() {
@@ -82,12 +90,12 @@ class Viewport {
 
     fun toDesktop(x: Float, y: Float): Pair<Float, Float> {
         val s = scale
-        return ((x - offsetX) / s) to ((y - (offsetY - lift)) / s)
+        return ((x - offsetX) / s) to ((y - offsetY) / s)
     }
 
     fun toWindow(desktopX: Float, desktopY: Float): Pair<Float, Float> {
         val s = scale
-        return (desktopX * s + offsetX) to (desktopY * s + offsetY - lift)
+        return (desktopX * s + offsetX) to (desktopY * s + offsetY)
     }
 
     /** Centered when smaller than the window, otherwise never showing past the desktop's edges. */

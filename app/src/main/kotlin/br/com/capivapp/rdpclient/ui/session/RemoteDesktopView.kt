@@ -53,6 +53,11 @@ class RemoteDesktopView(context: Context, private val session: RdpSession) : Fra
     private var buttons = 0
     private var wheelRemainderV = 0f
     private var wheelRemainderH = 0f
+    private var keyboardShown = false
+    private var scaleBeforeKeyboard = 1f
+    private var zoomBeforeKeyboard = 1f
+    private var focusX = 0f
+    private var focusY = 0f
 
     init {
         isFocusable = true
@@ -75,20 +80,47 @@ class RemoteDesktopView(context: Context, private val session: RdpSession) : Fra
 
     fun setDesktop(width: Int, height: Int) {
         val wasEmpty = viewport.desktopWidth == 0
+        val resized = width != viewport.desktopWidth || height != viewport.desktopHeight
         viewport.setDesktop(width, height)
         if (wasEmpty || pointerX >= width || pointerY >= height) {
             pointerX = width / 2f
             pointerY = height / 2f
         }
+        // The server followed the smaller window: the desktop fits again without zoom.
+        if (keyboardShown && resized && !wasEmpty) {
+            viewport.setZoom(1f)
+            followFocus()
+        }
         viewportChanged()
     }
 
-    /** The on-screen keyboard covers `pixels` at the bottom; lift the desktop above it. */
-    fun setKeyboardCover(pixels: Int) {
-        val visibleBottom = height - pixels
-        val (_, y) = viewport.toWindow(pointerX, pointerY)
-        viewport.lift = if (pixels <= 0) 0f else (y + viewport.lift - visibleBottom + LIFT_MARGIN).coerceIn(0f, pixels.toFloat())
+    /**
+     * The on-screen keyboard opened or closed. While it is open the window is shorter: the desktop
+     * keeps the scale it had and pans to keep the point in use visible, until the server (if it
+     * follows the window) sends a desktop of the new size. Closing it brings the zoom back.
+     */
+    fun setKeyboardVisible(visible: Boolean) {
+        if (visible == keyboardShown) return
+        keyboardShown = visible
+        if (visible) {
+            scaleBeforeKeyboard = viewport.scale
+            zoomBeforeKeyboard = viewport.zoom
+            return
+        }
+        viewport.setZoom(zoomBeforeKeyboard)
         viewportChanged()
+    }
+
+    /** Pans so the last touched point, or the pointer, stays in sight. */
+    fun followFocus() {
+        if (!viewport.isReady) return
+        viewport.follow(focusX, focusY, FOCUS_MARGIN * resources.displayMetrics.density)
+        viewportChanged()
+    }
+
+    private fun setFocus(x: Float, y: Float) {
+        focusX = x
+        focusY = y
     }
 
     fun setPointer(pointer: RemotePointer) {
@@ -104,6 +136,7 @@ class RemoteDesktopView(context: Context, private val session: RdpSession) : Fra
     fun movePointer(x: Int, y: Int) {
         pointerX = x.toFloat()
         pointerY = y.toFloat()
+        setFocus(pointerX, pointerY)
         invalidate()
     }
 
@@ -164,6 +197,10 @@ class RemoteDesktopView(context: Context, private val session: RdpSession) : Fra
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
         viewport.setWindow(w, h)
+        if (keyboardShown) {
+            viewport.keepScale(scaleBeforeKeyboard)
+            followFocus()
+        }
         onWindowSize(w, h)
         viewportChanged()
     }
@@ -177,7 +214,7 @@ class RemoteDesktopView(context: Context, private val session: RdpSession) : Fra
 
     override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
         val x = viewport.offsetX.roundToInt()
-        val y = (viewport.offsetY - viewport.lift).roundToInt()
+        val y = viewport.offsetY.roundToInt()
         surface.layout(x, y, x + surface.measuredWidth, y + surface.measuredHeight)
     }
 
@@ -229,7 +266,19 @@ class RemoteDesktopView(context: Context, private val session: RdpSession) : Fra
         if (!viewport.isReady) return true
         if (event.isFromSource(InputDevice.SOURCE_MOUSE)) return onMouse(event)
         if (event.actionMasked == MotionEvent.ACTION_DOWN) requestFocus()
-        return strategy.onTouch(event)
+        val handled = strategy.onTouch(event)
+        if (event.actionMasked == MotionEvent.ACTION_DOWN) focusOnTouch(event)
+        return handled
+    }
+
+    /** Direct touch: where the finger went down; touchpad: the pointer it moves. */
+    private fun focusOnTouch(event: MotionEvent) {
+        if (strategy.drawsPointer) {
+            setFocus(pointerX, pointerY)
+            return
+        }
+        val (x, y) = viewport.toDesktop(event.x, event.y)
+        setFocus(x, y)
     }
 
     override fun onGenericMotionEvent(event: MotionEvent): Boolean {
@@ -241,6 +290,7 @@ class RemoteDesktopView(context: Context, private val session: RdpSession) : Fra
         val (x, y) = viewport.toDesktop(event.x, event.y)
         pointerX = x.coerceIn(0f, (viewport.desktopWidth - 1).toFloat())
         pointerY = y.coerceIn(0f, (viewport.desktopHeight - 1).toFloat())
+        setFocus(pointerX, pointerY)
         when (event.actionMasked) {
             MotionEvent.ACTION_HOVER_MOVE, MotionEvent.ACTION_MOVE -> mouse(MouseFlags.MOVE)
             MotionEvent.ACTION_BUTTON_PRESS -> button(event.actionButton, down = true)
@@ -283,7 +333,10 @@ class RemoteDesktopView(context: Context, private val session: RdpSession) : Fra
     // ---- keyboard ----
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        if (keyboard.handles(event)) return keyboard.route(event)
+        if (keyboard.handles(event)) {
+            if (keyboardShown && event.action == KeyEvent.ACTION_DOWN) followFocus()
+            return keyboard.route(event)
+        }
         return super.dispatchKeyEvent(event)
     }
 
@@ -302,7 +355,8 @@ class RemoteDesktopView(context: Context, private val session: RdpSession) : Fra
     }
 
     private companion object {
-        const val LIFT_MARGIN = 96f
+        /** How far from the edges, in dp, the point in use is kept. */
+        const val FOCUS_MARGIN = 64f
         const val MIN_CURSOR_SCALE = 0.75f
 
         val BUTTONS = mapOf(
@@ -420,7 +474,7 @@ class KeyRouter(private val session: RdpSession) {
 }
 
 /** The soft keyboard's view of the session: committed text is typed, deletions are key presses. */
-private class RemoteInputConnection(view: RemoteDesktopView, private val keys: KeyRouter) : BaseInputConnection(view, false) {
+private class RemoteInputConnection(private val view: RemoteDesktopView, private val keys: KeyRouter) : BaseInputConnection(view, false) {
     private var composing = ""
 
     override fun commitText(text: CharSequence, newCursorPosition: Int): Boolean {
@@ -450,6 +504,7 @@ private class RemoteInputConnection(view: RemoteDesktopView, private val keys: K
 
     /** What changed since the last composing text: erase the old part, type the new part. */
     private fun replaceComposing(next: String) {
+        view.followFocus()
         val common = composing.commonPrefixWith(next).length
         repeat(composing.length - common) { keys.tap(Scancodes.BACKSPACE) }
         val added = next.substring(common)

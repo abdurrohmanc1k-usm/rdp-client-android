@@ -21,7 +21,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -129,10 +133,7 @@ fun SessionScreen(session: RdpSession, haptics: Boolean, onFullScreen: (Boolean)
     LaunchedEffect(pointer) { view.setPointer(pointer) }
     LaunchedEffect(pointerPosition) { view.movePointer(pointerPosition.first, pointerPosition.second) }
     LaunchedEffect(touchMode) { view.setTouchMode(touchMode) }
-    LaunchedEffect(imeBottom) {
-        view.setKeyboardCover(imeBottom)
-        if (imeBottom == 0) keyboardOpen = false
-    }
+    LaunchedEffect(imeBottom) { if (imeBottom == 0) keyboardOpen = false }
     LaunchedEffect(fullScreen) { onFullScreen(fullScreen) }
 
     // The first size starts the session; later ones resize the remote desktop.
@@ -161,38 +162,50 @@ fun SessionScreen(session: RdpSession, haptics: Boolean, onFullScreen: (Boolean)
         if (toolbar) askDisconnect = true else toolbar = true
     }
 
-    Box(Modifier.fillMaxSize().background(Color.Black)) {
-        AndroidView(factory = { view }, modifier = Modifier.fillMaxSize())
+    // The keyboard takes the bottom of the window: the session gets what is left above it and the
+    // extra keys sit right on top of the keyboard. A floating keyboard takes nothing.
+    Column(Modifier.fillMaxSize().background(Color.Black).imePadding()) {
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            AndroidView(
+                factory = { view },
+                // Told before the new size is laid out, so the view keeps its scale while it shrinks.
+                update = { it.setKeyboardVisible(imeBottom > 0) },
+                modifier = Modifier.fillMaxSize(),
+            )
 
-        ConnectingOverlay(state, hasFrame, connection.title)
+            ConnectingOverlay(state, hasFrame, connection.title)
 
-        Column(Modifier.align(Alignment.TopCenter).safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
-            AnimatedVisibility(toolbar, enter = slideInVertically() + fadeIn(), exit = slideOutVertically() + fadeOut()) {
-                Toolbar(
-                    touchMode = touchMode,
-                    fullScreen = fullScreen,
-                    extraKeys = extraKeys,
-                    onKeyboard = {
-                        keyboardOpen = !keyboardOpen
-                        if (keyboardOpen) view.showKeyboard() else view.hideKeyboard()
-                    },
-                    onExtraKeys = { extraKeys = !extraKeys },
-                    onTouchMode = { touchMode = NEXT_TOUCH.getValue(touchMode) },
-                    onCtrlAltDel = { session.chord(Scancodes.LEFT_CTRL, Scancodes.LEFT_ALT, Scancodes.DELETE) },
-                    onFit = { view.setScaling(connection.display.scaling) },
-                    onFullScreen = { fullScreen = !fullScreen },
-                    onInfo = { info = !info },
-                    onDisconnect = { askDisconnect = true },
-                    onHide = { toolbar = false },
-                )
+            Column(Modifier.align(Alignment.TopCenter).safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+                AnimatedVisibility(toolbar, enter = slideInVertically() + fadeIn(), exit = slideOutVertically() + fadeOut()) {
+                    Toolbar(
+                        touchMode = touchMode,
+                        fullScreen = fullScreen,
+                        extraKeys = extraKeys,
+                        onKeyboard = {
+                            keyboardOpen = !keyboardOpen
+                            if (keyboardOpen) view.showKeyboard() else view.hideKeyboard()
+                        },
+                        onExtraKeys = { extraKeys = !extraKeys },
+                        onTouchMode = { touchMode = NEXT_TOUCH.getValue(touchMode) },
+                        onCtrlAltDel = { session.chord(Scancodes.LEFT_CTRL, Scancodes.LEFT_ALT, Scancodes.DELETE) },
+                        onFit = { view.setScaling(connection.display.scaling) },
+                        onFullScreen = { fullScreen = !fullScreen },
+                        onInfo = { info = !info },
+                        onDisconnect = { askDisconnect = true },
+                        onHide = { toolbar = false },
+                    )
+                }
+                if (!toolbar) Handle { toolbar = true }
             }
-            if (!toolbar) Handle { toolbar = true }
+
+            if (info) InfoCard(session, Modifier.align(Alignment.TopEnd).safeDrawingPadding().padding(top = 64.dp, end = 12.dp))
         }
-
-        if (info) InfoCard(session, Modifier.align(Alignment.TopEnd).safeDrawingPadding().padding(top = 64.dp, end = 12.dp))
-
         if (extraKeys && state == SessionState.Connected) {
-            ExtraKeysBar(view, latched, Modifier.align(Alignment.BottomCenter).imePadding().safeDrawingPadding())
+            ExtraKeysBar(
+                view,
+                latched,
+                Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)),
+            )
         }
     }
 
