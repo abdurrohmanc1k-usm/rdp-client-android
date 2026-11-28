@@ -135,6 +135,7 @@
     <string name="about_version">Versão %1$s, FreeRDP %2$s</string>
     <string name="about_text">O CapivaRDP conecta a computadores Windows e outros servidores de área de trabalho remota.</string>
     <string name="section_privacy">Privacidade</string>
+    <string name="privacy_open_policy">Ler a política de privacidade</string>
     <string name="privacy_text">O CapivaRDP não tem anúncios, estatísticas de uso nem contas. Ele só conecta aos computadores que você escolher. Conexões e senhas ficam neste aparelho, com as senhas criptografadas pelo Android Keystore.</string>
     <string name="section_credits">Créditos</string>
     <string name="brand_credits">Mascote e marca da CapivApp.</string>

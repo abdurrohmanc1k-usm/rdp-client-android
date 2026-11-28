@@ -2,6 +2,8 @@
 
 Application ID: `br.com.capivapp.rdpclient`.
 
+Privacy policy URL: https://capivapp.com.br/privacidade
+
 Category: Tools. Content rating: Everyone. Contains ads: no. In-app purchases: no.
 Data safety: no data collected or shared (see docs/privacy-policy.md). Foreground service type:
 special use, "Keeps open remote desktop sessions connected while their windows are in the

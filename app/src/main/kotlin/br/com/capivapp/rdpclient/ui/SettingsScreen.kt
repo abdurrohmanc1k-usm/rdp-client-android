@@ -25,6 +25,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -154,6 +156,10 @@ fun AboutScreen(vm: HomeViewModel) {
         }
         Card(R.string.section_privacy) {
             Text(stringResource(R.string.privacy_text), style = MaterialTheme.typography.bodyMedium)
+            val uriHandler = LocalUriHandler.current
+            TextButton(onClick = { uriHandler.openUri(PRIVACY_POLICY_URL) }) {
+                Text(stringResource(R.string.privacy_open_policy))
+            }
         }
         Card(R.string.section_credits) {
             Text(stringResource(R.string.credits_text), style = MaterialTheme.typography.bodyMedium)
@@ -162,3 +168,6 @@ fun AboutScreen(vm: HomeViewModel) {
         }
     }
 }
+
+/** The privacy policy CapivApp publishes for its apps (the Play Store listing links the same page). */
+private const val PRIVACY_POLICY_URL = "https://capivapp.com.br/privacidade"
