@@ -44,6 +44,7 @@ class SessionActivity : ComponentActivity() {
                     session = found,
                     haptics = prefs.haptics,
                     onFullScreen = ::setFullScreen,
+                    onKeyboardCapture = ::setKeyboardCapture,
                     onClose = ::finishAndRemoveTask,
                 )
             }
@@ -57,6 +58,13 @@ class SessionActivity : ComponentActivity() {
         } else {
             ActivityManager.TaskDescription(label)
         }
+
+    /** Windows with this attribute get the system shortcuts first (needs the CAPTURE_KEYBOARD permission). */
+    fun setKeyboardCapture(on: Boolean) {
+        val attributes = window.attributes
+        attributes.setKeyboardCaptureEnabled(on)
+        window.attributes = attributes
+    }
 
     fun setFullScreen(on: Boolean) {
         val controller = WindowCompat.getInsetsController(window, window.decorView)

@@ -31,7 +31,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import android.widget.Toast
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardCommandKey
 import androidx.compose.material.icons.filled.DesktopWindows
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Fullscreen
@@ -82,6 +84,7 @@ import br.com.capivapp.rdpclient.R
 import br.com.capivapp.rdpclient.data.ResolutionMode
 import br.com.capivapp.rdpclient.data.TouchMode
 import br.com.capivapp.rdpclient.ponte
+import br.com.capivapp.rdpclient.data.SecurityMode
 import br.com.capivapp.rdpclient.rdp.RdpErrors
 import br.com.capivapp.rdpclient.rdp.RdpSession
 import br.com.capivapp.rdpclient.rdp.Scancodes
@@ -98,7 +101,7 @@ private val TOUCH_ICONS = mapOf(TouchMode.TOUCHPAD to Icons.Filled.Mouse, TouchM
 private val TOUCH_LABELS = mapOf(TouchMode.TOUCHPAD to R.string.touch_touchpad, TouchMode.DIRECT to R.string.touch_direct)
 
 @Composable
-fun SessionScreen(session: RdpSession, haptics: Boolean, onFullScreen: (Boolean) -> Unit, onClose: () -> Unit) {
+fun SessionScreen(session: RdpSession, haptics: Boolean, onFullScreen: (Boolean) -> Unit, onKeyboardCapture: (Boolean) -> Unit, onClose: () -> Unit) {
     val context = LocalContext.current
     val density = LocalDensity.current
     val state by session.state.collectAsState()
@@ -111,6 +114,7 @@ fun SessionScreen(session: RdpSession, haptics: Boolean, onFullScreen: (Boolean)
 
     var touchMode by remember { mutableStateOf(connection.input.touchMode) }
     var extraKeys by remember { mutableStateOf(connection.input.extraKeys) }
+    var capture by remember { mutableStateOf(connection.input.captureShortcuts) }
     var toolbar by remember { mutableStateOf(false) }
     var info by remember { mutableStateOf(false) }
     var fullScreen by remember { mutableStateOf(context.ponte.settings.preferences.value.fullScreen) }
@@ -135,6 +139,12 @@ fun SessionScreen(session: RdpSession, haptics: Boolean, onFullScreen: (Boolean)
     LaunchedEffect(touchMode) { view.setTouchMode(touchMode) }
     LaunchedEffect(imeBottom) { if (imeBottom == 0) keyboardOpen = false }
     LaunchedEffect(fullScreen) { onFullScreen(fullScreen) }
+    LaunchedEffect(capture) {
+        onKeyboardCapture(capture)
+        if (capture || session.state.value == SessionState.Connected) {
+            Toast.makeText(context, if (capture) R.string.hint_capture_on else R.string.hint_capture_off, Toast.LENGTH_LONG).show()
+        }
+    }
 
     // The first size starts the session; later ones resize the remote desktop.
     LaunchedEffect(windowSize) {
@@ -181,6 +191,9 @@ fun SessionScreen(session: RdpSession, haptics: Boolean, onFullScreen: (Boolean)
                         touchMode = touchMode,
                         fullScreen = fullScreen,
                         extraKeys = extraKeys,
+                        capture = capture,
+                        onCapture = { capture = !capture },
+                        onShortcut = { session.chord(*it) },
                         onKeyboard = {
                             keyboardOpen = !keyboardOpen
                             if (keyboardOpen) view.showKeyboard() else view.hideKeyboard()
@@ -212,7 +225,7 @@ fun SessionScreen(session: RdpSession, haptics: Boolean, onFullScreen: (Boolean)
     prompt?.let { PromptDialog(it) }
 
     (state as? SessionState.Ended)?.takeIf { !RdpErrors.isUserEnded(it.error) }?.let { ended ->
-        EndedDialog(ended.error, onReconnect = { session.reconnect() }, onClose = onClose)
+        EndedDialog(ended.error, connection.security, onReconnect = { session.reconnect() }, onClose = onClose)
     }
 
     if (askDisconnect) {
@@ -273,6 +286,9 @@ private fun Toolbar(
     touchMode: TouchMode,
     fullScreen: Boolean,
     extraKeys: Boolean,
+    capture: Boolean,
+    onCapture: () -> Unit,
+    onShortcut: (IntArray) -> Unit,
     onKeyboard: () -> Unit,
     onExtraKeys: () -> Unit,
     onTouchMode: () -> Unit,
@@ -290,13 +306,48 @@ private fun Toolbar(
         ) {
             ToolButton(Icons.Filled.Keyboard, R.string.action_keyboard, onKeyboard)
             ToolButton(Icons.Filled.KeyboardAlt, R.string.action_extra_keys, onExtraKeys, selected = extraKeys)
+            ToolButton(Icons.Filled.KeyboardCommandKey, R.string.action_capture_shortcuts, onCapture, selected = capture)
             ToolButton(TOUCH_ICONS.getValue(touchMode), TOUCH_LABELS.getValue(touchMode), onTouchMode)
             ToolButton(Icons.Filled.ZoomOutMap, R.string.action_fit, onFit)
             ToolButton(if (fullScreen) Icons.Filled.FullscreenExit else Icons.Filled.Fullscreen, R.string.action_full_screen, onFullScreen)
             ToolButton(Icons.Filled.Info, R.string.action_info, onInfo)
             TextButton(onClick = onCtrlAltDel) { Text(stringResource(R.string.key_ctrl_alt_del)) }
+            ShortcutsMenu(onShortcut)
             ToolButton(Icons.Filled.LinkOff, R.string.action_disconnect, onDisconnect)
             ToolButton(Icons.Filled.ExpandMore, R.string.action_hide_toolbar, onHide)
+        }
+    }
+}
+
+/** Common Windows shortcuts the local system may keep for itself; the menu sends them to the session. */
+private class Shortcut(val label: String, vararg val keys: Int)
+
+private val SHORTCUTS = listOf(
+    Shortcut("Alt+Tab", Scancodes.LEFT_ALT, Scancodes.TAB),
+    Shortcut("Win", Scancodes.LEFT_WIN),
+    Shortcut("Win+E", Scancodes.LEFT_WIN, Scancodes.E),
+    Shortcut("Win+R", Scancodes.LEFT_WIN, Scancodes.R),
+    Shortcut("Win+D", Scancodes.LEFT_WIN, Scancodes.D),
+    Shortcut("Win+L", Scancodes.LEFT_WIN, Scancodes.L),
+    Shortcut("Alt+F4", Scancodes.LEFT_ALT, Scancodes.F4),
+    Shortcut("Ctrl+Esc", Scancodes.LEFT_CTRL, Scancodes.ESCAPE),
+    Shortcut("Ctrl+Shift+Esc", Scancodes.LEFT_CTRL, Scancodes.LEFT_SHIFT, Scancodes.ESCAPE),
+    Shortcut("Ctrl+Alt+Del", Scancodes.LEFT_CTRL, Scancodes.LEFT_ALT, Scancodes.DELETE),
+    Shortcut("Print Screen", Scancodes.PRINT_SCREEN),
+)
+
+@Composable
+private fun ShortcutsMenu(onShortcut: (IntArray) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        TextButton(onClick = { open = true }) { Text(stringResource(R.string.action_shortcuts)) }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            SHORTCUTS.forEach { shortcut ->
+                DropdownMenuItem(text = { Text(shortcut.label) }, onClick = {
+                    open = false
+                    onShortcut(shortcut.keys)
+                })
+            }
         }
     }
 }
@@ -454,12 +505,23 @@ private val ERROR_TEXTS: Map<Int, Int> = mapOf(
     RdpErrors.ENDED_AFTER_LOGIN to R.string.error_ended_after_login,
 )
 
+/** With legacy RDP security, a server that requires NLA resets the connection or refuses the protocol. */
+private val LEGACY_ERROR_TEXTS: Map<Int, Int> = mapOf(
+    RdpErrors.TRANSPORT_FAILED to R.string.error_nla_legacy,
+    RdpErrors.SECURITY_NEGOTIATION_FAILED to R.string.error_nla_legacy,
+)
+
+private fun readErrorText(error: Int, security: SecurityMode): Int {
+    val legacy = LEGACY_ERROR_TEXTS.takeIf { security == SecurityMode.RDP }
+    return legacy?.get(error) ?: ERROR_TEXTS[error] ?: R.string.error_generic
+}
+
 @Composable
-private fun EndedDialog(error: Int, onReconnect: () -> Unit, onClose: () -> Unit) {
+private fun EndedDialog(error: Int, security: SecurityMode, onReconnect: () -> Unit, onClose: () -> Unit) {
     AlertDialog(
         onDismissRequest = {},
         title = { Text(stringResource(R.string.ended_title)) },
-        text = { Text(stringResource(ERROR_TEXTS[error] ?: R.string.error_generic)) },
+        text = { Text(stringResource(readErrorText(error, security))) },
         confirmButton = { TextButton(onClick = onReconnect) { Text(stringResource(R.string.action_reconnect)) } },
         dismissButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.action_close)) } },
     )

@@ -128,4 +128,5 @@ enum class TouchMode {
 data class InputOptions(
     val touchMode: TouchMode = TouchMode.TOUCHPAD,
     val extraKeys: Boolean = true,
+    val captureShortcuts: Boolean = false,
 )

@@ -33,6 +33,11 @@ object Scancodes {
     const val PRINT_SCREEN = EXTENDED or 0x37
     const val MENU = EXTENDED or 0x5D
     const val F1 = 0x3B
+    const val F4 = 0x3E
+    const val D = 0x20
+    const val E = 0x12
+    const val L = 0x26
+    const val R = 0x13
 
     /** F1..F12: F11 and F12 sit after the keypad in set 1. */
     fun function(n: Int): Int = if (n <= 10) F1 + n - 1 else 0x57 + n - 11

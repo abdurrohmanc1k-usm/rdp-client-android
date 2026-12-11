@@ -323,6 +323,7 @@ private fun InputSection(c: Connection, onChange: (Connection) -> Unit) {
     Section(R.string.section_input) {
         ChoiceRow(R.string.field_touch, TOUCH, i.touchMode) { onChange(c.copy(input = i.copy(touchMode = it))) }
         SwitchRow(R.string.field_extra_keys, i.extraKeys) { onChange(c.copy(input = i.copy(extraKeys = it))) }
+        SwitchRow(R.string.field_capture_shortcuts, i.captureShortcuts) { onChange(c.copy(input = i.copy(captureShortcuts = it))) }
     }
 }
 

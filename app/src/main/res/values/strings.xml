@@ -111,6 +111,11 @@
     <string name="field_touch">Touch</string>
     <string name="touch_touchpad">Touchpad</string>
     <string name="touch_direct">Direct touch</string>
+    <string name="field_capture_shortcuts">Send keyboard shortcuts to the computer</string>
+    <string name="action_capture_shortcuts">Send shortcuts</string>
+    <string name="action_shortcuts">Shortcuts</string>
+    <string name="hint_capture_on">Shortcuts go to the computer. Win+H returns to this desktop. Hold Esc to close the session.</string>
+    <string name="hint_capture_off">Shortcuts stay on this desktop.</string>
     <string name="field_extra_keys">Show extra keys</string>
     <string name="field_network">Connection</string>
     <string name="network_auto">Detect automatically</string>
@@ -189,6 +194,7 @@
     <string name="error_network">The network connection dropped. Reconnect when the network is back.</string>
     <string name="error_security">The secure connection failed. Try another security option in the connection settings.</string>
     <string name="error_nla_required">The computer requires Network Level Authentication. Choose it in the connection settings.</string>
+    <string name="error_nla_legacy">The computer requires NLA and refused the legacy RDP security. Choose Automatic or Network Level Authentication in the connection settings.</string>
     <string name="error_credentials">The user name or password is wrong.</string>
     <string name="error_denied">This account cannot sign in remotely on this computer.</string>
     <string name="error_account">This account is locked, disabled or expired.</string>

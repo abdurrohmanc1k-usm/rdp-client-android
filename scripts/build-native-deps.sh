@@ -16,7 +16,7 @@ WORK=$PREFIX/../work-$ABI
 STAMP=$PREFIX/.stamp
 
 # Rebuild only when a pinned commit or this script changed.
-STATE="$(git -C "$ROOT/external/boringssl" rev-parse HEAD) $(git -C "$ROOT/external/freerdp" rev-parse HEAD) $(sha1sum "$0" | cut -d' ' -f1) $MIN_SDK"
+STATE="$(git -C "$ROOT/external/boringssl" rev-parse HEAD) $(git -C "$ROOT/external/freerdp" rev-parse HEAD) $(sha1sum "$0" "$ROOT"/scripts/patches/*.patch | cut -d' ' -f1 | tr -d '\n') $MIN_SDK"
 if [ -f "$STAMP" ] && [ "$(cat "$STAMP")" = "$STATE" ]; then
   exit 0
 fi
@@ -35,12 +35,19 @@ TOOLCHAIN=(
   -DCMAKE_CXX_FLAGS="-ffunction-sections -fdata-sections"
 )
 
-# BoringSSL: libcrypto and libssl only, headers straight from the source tree.
-"$CMAKE" -S "$ROOT/external/boringssl" -B "$WORK/boringssl" "${TOOLCHAIN[@]}" \
+# BoringSSL: libcrypto and libssl only. The pinned upstream tree is copied and patched, so the
+# submodule stays untouched (scripts/patches: SSL_set_enforce_rsa_key_usage also in TLS 1.3).
+BSSL_SRC="$WORK/boringssl-src"
+mkdir -p "$BSSL_SRC"
+git -C "$ROOT/external/boringssl" archive HEAD | tar -x -C "$BSSL_SRC"
+for patch in "$ROOT"/scripts/patches/boringssl-*.patch; do
+  patch -p1 -d "$BSSL_SRC" < "$patch"
+done
+"$CMAKE" -S "$BSSL_SRC" -B "$WORK/boringssl" "${TOOLCHAIN[@]}" \
   -DBUILD_SHARED_LIBS=OFF -DBUILD_TESTING=OFF
 "$CMAKE" --build "$WORK/boringssl" --target crypto ssl -j "$JOBS"
 cp "$WORK/boringssl/libcrypto.a" "$WORK/boringssl/libssl.a" "$PREFIX/lib/"
-cp -r "$ROOT/external/boringssl/include/openssl" "$PREFIX/include/"
+cp -r "$BSSL_SRC/include/openssl" "$PREFIX/include/"
 
 # FreeRDP: client library and the channels the app uses, statically linked.
 "$CMAKE" -S "$ROOT/external/freerdp" -B "$WORK/freerdp" "${TOOLCHAIN[@]}" \

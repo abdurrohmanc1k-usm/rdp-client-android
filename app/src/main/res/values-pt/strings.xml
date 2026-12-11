@@ -102,6 +102,11 @@
     <string name="field_touch">Toque</string>
     <string name="touch_touchpad">Touchpad</string>
     <string name="touch_direct">Toque direto</string>
+    <string name="field_capture_shortcuts">Enviar atalhos do teclado ao computador</string>
+    <string name="action_capture_shortcuts">Enviar atalhos</string>
+    <string name="action_shortcuts">Atalhos</string>
+    <string name="hint_capture_on">Os atalhos vão para o computador. Win+H volta a este desktop. Segure Esc para fechar a sessão.</string>
+    <string name="hint_capture_off">Os atalhos ficam neste desktop.</string>
     <string name="field_extra_keys">Mostrar teclas extras</string>
     <string name="field_network">Conexão</string>
     <string name="network_auto">Detectar automaticamente</string>
@@ -180,6 +185,7 @@
     <string name="error_network">A conexão de rede caiu. Reconecte quando a rede voltar.</string>
     <string name="error_security">A conexão segura falhou. Tente outra opção de segurança nas configurações da conexão.</string>
     <string name="error_nla_required">O computador exige autenticação no nível da rede. Escolha essa opção nas configurações da conexão.</string>
+    <string name="error_nla_legacy">O computador exige NLA e recusou a segurança RDP antiga. Escolha Automática ou Autenticação no nível da rede nas configurações da conexão.</string>
     <string name="error_credentials">Usuário ou senha incorretos.</string>
     <string name="error_denied">Esta conta não pode entrar remotamente neste computador.</string>
     <string name="error_account">Esta conta está bloqueada, desativada ou expirada.</string>

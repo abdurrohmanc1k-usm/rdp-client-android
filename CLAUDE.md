@@ -7,7 +7,7 @@
   user's VM or devices.
 - FreeRDP changes go to the fork (`external/freerdp`, branch `pc`, local clone at
   `/mnt/dados/android/lineage/external/freerdp`) as commits, then the submodule pin moves here.
-  Never copy FreeRDP code into this repo. BoringSSL stays upstream and pinned.
+  Never copy FreeRDP code into this repo. BoringSSL stays upstream and pinned; `scripts/patches/boringssl-*.patch` is applied to a copy at build time.
 - Native bridge rules: one `PonteContext` per session; FreeRDP callbacks may come from any of its
   threads (`ponte_env` attaches); blocking prompts are answered through `SessionPrompt`. Lock order
   when drawing: update lock, then `windowLock`.

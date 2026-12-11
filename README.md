@@ -83,6 +83,13 @@ client channels built in, MediaCodec and AAudio/OpenSL ES backends on) into
 same. The Gradle and Kotlin daemons are limited to 1.5 GB and the native build to 3 jobs
 (`ponte.nativeJobs` in `gradle.properties`).
 
+BoringSSL stays the upstream commit; the script copies that tree and applies
+`scripts/patches/boringssl-*.patch` before building. The one patch makes
+`SSL_set_enforce_rsa_key_usage(ssl, 0)` hold in TLS 1.3 too (client side, RSA leaf only), so
+the self-signed certificates of Windows RDP servers (no digitalSignature key usage, such as Windows
+Server 2025 with NLA) are accepted as OpenSSL and mstsc do. The certificate check and the
+fingerprint prompt are unchanged. FreeRDP turns the enforcement off for its client TLS.
+
 Release signing: create `keystore.properties` (not committed) with `storeFile`, `storePassword`,
 `keyAlias` and `keyPassword`.
 
@@ -100,6 +107,11 @@ targetSdk 37.
 - Android does not tell apps the layout of a physical keyboard, so the remote keyboard layout
   comes from the device language. Scancodes are positions, so the remote layout should match the
   keyboard in use.
+- Send shortcuts: the per-connection option "Send keyboard shortcuts to the computer" (also a toggle
+  in the session toolbar) sets the window's keyboard capture (`CAPTURE_KEYBOARD`, Android 17), so
+  Alt+Tab, Win and Win combinations, Alt+F4, Ctrl+Esc and Print Screen go to Windows. The Shortcuts
+  menu sends them with a tap when the system keeps the keys. The system still keeps Win+H, Win+Enter,
+  Win+arrows and Win+D (reserved, never captured); hold Esc closes the session.
 - Some Android builds keep the Windows (Meta) key for system shortcuts; the extra keys row has a
   Windows key for those.
 
