@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">CapivaRDP</string>
+
+    <!-- Home -->
+    <string name="quick_title">Подключение к компьютеру</string>
+    <string name="quick_hint">Имя или адрес компьютера</string>
+    <string name="search_hint">Поиск подключений</string>
+    <string name="section_sessions">Открытые сеансы</string>
+    <string name="section_recent">Недавние</string>
+    <string name="section_connections">Подключения</string>
+    <string name="section_results">Результаты</string>
+    <string name="empty_title">Сохранённых компьютеров пока нет</string>
+    <string name="empty_text">Добавьте компьютер или импортируйте файл .rdp.</string>
+    <string name="empty_results">Ничего не найдено.</string>
+    <string name="label_gateway">Использует шлюз</string>
+    <string name="delete_title">Удалить %1$s?</string>
+    <string name="delete_text">Сохранённый пароль тоже будет удалён.</string>
+    <string name="message_bad_address">Введите имя или адрес компьютера, например pc-office или 192.168.0.10.</string>
+    <string name="message_deleted">Удалено: %1$s.</string>
+    <string name="message_exported">Подключение экспортировано.</string>
+    <string name="message_export_failed">Не удалось сохранить файл. Выберите другую папку.</string>
+    <string name="message_import_failed">В этом файле нет подключения, которое может открыть CapivaRDP.</string>
+
+    <!-- Actions -->
+    <string name="action_connect">Подключиться</string>
+    <string name="action_new_connection">Новое подключение</string>
+    <string name="action_add_computer">Добавить компьютер</string>
+    <string name="action_import">Импортировать файл .rdp</string>
+    <string name="action_export">Экспортировать файл .rdp</string>
+    <string name="action_edit">Изменить</string>
+    <string name="action_duplicate">Дублировать</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_back">Назад</string>
+    <string name="action_more">Дополнительные параметры</string>
+    <string name="action_clear">Очистить</string>
+    <string name="action_close">Закрыть</string>
+    <string name="action_remove">Удалить</string>
+    <string name="action_forget">Забыть</string>
+    <string name="action_disconnect">Отключиться</string>
+    <string name="action_disconnect_all">Отключить все</string>
+    <string name="action_reconnect">Подключиться снова</string>
+    <string name="action_show_password">Показать пароль</string>
+    <string name="action_add_folder">Открыть общий доступ к папке</string>
+    <string name="action_trust">Доверять и подключиться</string>
+    <string name="action_trust_once">Подключиться только сейчас</string>
+    <string name="action_keyboard">Клавиатура</string>
+    <string name="action_extra_keys">Дополнительные клавиши</string>
+    <string name="action_fit">Подогнать под окно</string>
+    <string name="action_full_screen">Полный экран</string>
+    <string name="action_info">Сведения о сеансе</string>
+    <string name="action_show_toolbar">Показать панель инструментов</string>
+    <string name="action_hide_toolbar">Скрыть панель инструментов</string>
+    <string name="key_ctrl_alt_del">Ctrl+Alt+Del</string>
+
+    <!-- Editor -->
+    <string name="title_new_connection">Новое подключение</string>
+    <string name="title_edit_connection">Изменение подключения</string>
+    <string name="section_general">Компьютер</string>
+    <string name="section_gateway">Шлюз удалённых рабочих столов</string>
+    <string name="section_display">Экран</string>
+    <string name="section_redirection">Устройства и звук</string>
+    <string name="section_input">Касания и клавиши</string>
+    <string name="section_performance">Производительность</string>
+    <string name="field_name">Имя (необязательно)</string>
+    <string name="field_host">Имя или адрес компьютера</string>
+    <string name="field_port">Порт</string>
+    <string name="field_user">Имя пользователя</string>
+    <string name="field_domain">Домен (необязательно)</string>
+    <string name="field_password">Пароль</string>
+    <string name="password_hint">Хранится в зашифрованном виде на этом устройстве. Оставьте пустым, чтобы пароль запрашивался при подключении.</string>
+    <string name="field_security">Безопасность</string>
+    <string name="security_auto">Автоматически</string>
+    <string name="security_nla">Проверка подлинности на уровне сети</string>
+    <string name="security_tls">TLS</string>
+    <string name="security_rdp">RDP (устаревший)</string>
+    <string name="gateway_enabled">Подключаться через шлюз</string>
+    <string name="gateway_hint">Для компьютеров за пределами вашей сети.</string>
+    <string name="field_gateway_host">Адрес шлюза</string>
+    <string name="gateway_same_credentials">Использовать тех же пользователя и пароль</string>
+    <string name="field_resolution">Разрешение</string>
+    <string name="resolution_match">По размеру окна</string>
+    <string name="resolution_fixed">Фиксированный размер</string>
+    <string name="field_width">Ширина</string>
+    <string name="field_height">Высота</string>
+    <string name="field_scaling">Подгонка</string>
+    <string name="scaling_fit">Масштабировать под окно</string>
+    <string name="scaling_actual">Реальный размер</string>
+    <string name="field_scale">Размер текста и приложений</string>
+    <string name="scale_auto">Автоматически</string>
+    <string name="scale_100" translatable="false">100%</string>
+    <string name="scale_125" translatable="false">125%</string>
+    <string name="scale_150" translatable="false">150%</string>
+    <string name="scale_175" translatable="false">175%</string>
+    <string name="scale_200" translatable="false">200%</string>
+    <string name="scale_250" translatable="false">250%</string>
+    <string name="scale_300" translatable="false">300%</string>
+    <string name="field_colors">Цвета</string>
+    <string name="depth_32">Максимальное качество (32 бита)</string>
+    <string name="depth_24">True Color (24 бита)</string>
+    <string name="depth_16">High Color (16 бит)</string>
+    <string name="field_clipboard">Общий буфер обмена</string>
+    <string name="field_audio">Звук</string>
+    <string name="audio_local">Воспроизводить на этом устройстве</string>
+    <string name="audio_remote">Воспроизводить на удалённом компьютере</string>
+    <string name="audio_off">Выкл.</string>
+    <string name="field_microphone">Использовать микрофон этого устройства</string>
+    <string name="field_folders">Общие папки</string>
+    <string name="field_touch">Касания</string>
+    <string name="touch_touchpad">Тачпад</string>
+    <string name="touch_direct">Прямое касание</string>
+    <string name="field_capture_shortcuts">Отправлять сочетания клавиш на компьютер</string>
+    <string name="action_capture_shortcuts">Отправлять сочетания</string>
+    <string name="action_shortcuts">Сочетания клавиш</string>
+    <string name="hint_capture_on">Сочетания клавиш отправляются на компьютер. Win+H возвращает на этот рабочий стол. Удерживайте Esc, чтобы закрыть сеанс.</string>
+    <string name="hint_capture_off">Сочетания клавиш остаются на этом рабочем столе.</string>
+    <string name="field_extra_keys">Показывать дополнительные клавиши</string>
+    <string name="field_network">Подключение</string>
+    <string name="network_auto">Определять автоматически</string>
+    <string name="network_lan">Локальная сеть</string>
+    <string name="network_broadband">Широкополосная связь</string>
+    <string name="network_mobile">Мобильные данные</string>
+    <string name="field_gfx">Плавная графика</string>
+    <string name="gfx_hint">Быстрее и чётче в современных версиях Windows.</string>
+    <string name="field_h264">Сжатие видео (H.264)</string>
+    <string name="h264_hint">Использует меньше данных. Отключите, если цвета выглядят неправильно.</string>
+    <string name="field_wallpaper">Фон рабочего стола</string>
+    <string name="field_font_smoothing">Сглаживание шрифтов</string>
+    <string name="field_composition">Визуальные эффекты</string>
+    <string name="field_animations">Анимации</string>
+
+    <!-- Settings and about -->
+    <string name="title_settings">Настройки</string>
+    <string name="title_about">О приложении</string>
+    <string name="section_app_prefs">Параметры</string>
+    <string name="pref_wallpaper_colors">Цвета обоев</string>
+    <string name="pref_wallpaper_colors_hint">Использовать цвета ваших обоев вместо цветов CapivApp.</string>
+    <string name="pref_keep_screen_on">Не выключать экран</string>
+    <string name="pref_keep_screen_on_hint">Пока сеанс на экране.</string>
+    <string name="pref_full_screen">Полный экран</string>
+    <string name="pref_full_screen_hint">Скрывать строку состояния и панель навигации в сеансах.</string>
+    <string name="pref_haptics">Вибрация при долгом нажатии</string>
+    <string name="pref_haptics_hint">Когда долгое нажатие вызывает щелчок правой кнопкой.</string>
+    <string name="section_advanced">Дополнительно</string>
+    <string name="pref_h264">Видео H.264 (экспериментально)</string>
+    <string name="pref_h264_hint">Использует меньше данных. Если сеанс остаётся пустым, отключите.</string>
+    <string name="section_certificates">Доверенные компьютеры</string>
+    <string name="certificates_empty">Доверенных сертификатов пока нет.</string>
+    <string name="certificate_expires">Действителен до %1$s</string>
+    <string name="about_version">Версия %1$s, FreeRDP %2$s</string>
+    <string name="about_text">CapivaRDP подключается к компьютерам Windows и другим серверам удалённых рабочих столов.</string>
+    <string name="section_privacy">Конфиденциальность</string>
+    <string name="privacy_open_policy">Прочитать политику конфиденциальности</string>
+    <string name="privacy_text">В CapivaRDP нет рекламы, аналитики и учётных записей. Приложение подключается только к тем компьютерам, которые вы выберете. Подключения и пароли хранятся на этом устройстве, пароли шифруются с помощью Android Keystore.</string>
+    <string name="section_credits">Благодарности</string>
+    <string name="brand_credits">Талисман и бренд: CapivApp.</string>
+    <string name="credits_text">Создано на основе FreeRDP (лицензия Apache 2.0) от проекта FreeRDP и его участников, BoringSSL от Google, а также компонентов Android Jetpack и Material (лицензия Apache 2.0).</string>
+
+    <!-- Session -->
+    <string name="state_connecting">Подключение</string>
+    <string name="state_connected">Подключено</string>
+    <string name="state_reconnecting">Повторное подключение</string>
+    <string name="state_reconnecting_attempt">Соединение потеряно. Попытка подключиться снова (%1$d из %2$d)…</string>
+    <string name="state_ended">Отключено</string>
+    <string name="disconnect_title">Отключиться от %1$s?</string>
+    <string name="ended_title">Сеанс завершён</string>
+    <string name="info_title">Сведения о сеансе</string>
+    <string name="info_resolution">Рабочий стол</string>
+    <string name="info_codec">Графика</string>
+    <string name="info_frames">Кадров/с</string>
+    <string name="info_traffic">Данные</string>
+    <string name="info_traffic_value">Входящие: %1$d кбит/с, исходящие: %2$d кбит/с</string>
+    <string name="codec_avc444">H.264, полный цвет</string>
+    <string name="codec_avc420">H.264</string>
+    <string name="codec_gfx">Графический конвейер</string>
+    <string name="codec_bitmap">Растровые изображения</string>
+    <string name="credentials_title">Вход на компьютер</string>
+    <string name="credentials_gateway_title">Вход на шлюз</string>
+    <string name="credentials_save">Запомнить на этом устройстве</string>
+    <string name="certificate_title">Проверьте этот компьютер</string>
+    <string name="certificate_text">CapivaRDP не может подтвердить подлинность %1$s. Подключайтесь, только если доверяете этому компьютеру и сети.</string>
+    <string name="certificate_changed_title">Идентификатор этого компьютера изменился</string>
+    <string name="certificate_changed_text">%1$s теперь показывает другой сертификат. Если его никто не менял, не подключайтесь.</string>
+    <string name="certificate_name">Имя</string>
+    <string name="certificate_issuer">Кем выдан</string>
+    <string name="certificate_fingerprint">Отпечаток (SHA-256)</string>
+    <string name="certificate_old_fingerprint">Предыдущий отпечаток</string>
+    <string name="error_generic">Подключение завершено. Повторите попытку.</string>
+    <string name="error_ended_after_login">Компьютер закрыл сеанс сразу после входа. Повторите попытку позже или проверьте удалённый рабочий стол на компьютере.</string>
+    <string name="error_not_found">Компьютер не найден. Проверьте имя или адрес.</string>
+    <string name="error_unreachable">Не удалось связаться с компьютером. Проверьте, что он включён и разрешает удалённый рабочий стол.</string>
+    <string name="error_network">Сетевое соединение прервалось. Подключитесь снова, когда сеть восстановится.</string>
+    <string name="error_security">Не удалось установить защищённое соединение. Попробуйте другой вариант безопасности в настройках подключения.</string>
+    <string name="error_nla_required">Компьютер требует проверку подлинности на уровне сети. Выберите её в настройках подключения.</string>
+    <string name="error_nla_legacy">Компьютер требует NLA и отклонил устаревшую защиту RDP. Выберите «Автоматически» или «Проверка подлинности на уровне сети» в настройках подключения.</string>
+    <string name="error_credentials">Неверное имя пользователя или пароль.</string>
+    <string name="error_denied">Эта учётная запись не может удалённо входить на этот компьютер.</string>
+    <string name="error_account">Эта учётная запись заблокирована, отключена или просрочена.</string>
+    <string name="error_password_expired">Срок действия пароля истёк. Смените его на компьютере и повторите попытку.</string>
+    <string name="error_server_ended">Удалённый компьютер завершил сеанс.</string>
+    <string name="error_idle">Сеанс завершён из-за длительного бездействия.</string>
+    <string name="error_replaced">К этому сеансу подключился кто-то другой.</string>
+
+    <!-- Notification -->
+    <string name="notification_channel">Открытые сеансы</string>
+    <string name="notification_text">Нажмите, чтобы вернуться к вашим компьютерам.</string>
+    <plurals name="notification_sessions">
+        <item quantity="one">Открыт %1$d удалённый сеанс</item>
+        <item quantity="few">Открыто %1$d удалённых сеанса</item>
+        <item quantity="many">Открыто %1$d удалённых сеансов</item>
+        <item quantity="other">Открыто %1$d удалённых сеанса</item>
+    </plurals>
+</resources>
