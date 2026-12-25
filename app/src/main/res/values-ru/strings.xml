@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">CapivaRDP</string>
 
     <!-- Home -->
     <string name="quick_title">Подключение к компьютеру</string>
@@ -90,13 +89,6 @@
     <string name="scaling_actual">Реальный размер</string>
     <string name="field_scale">Размер текста и приложений</string>
     <string name="scale_auto">Автоматически</string>
-    <string name="scale_100" translatable="false">100%</string>
-    <string name="scale_125" translatable="false">125%</string>
-    <string name="scale_150" translatable="false">150%</string>
-    <string name="scale_175" translatable="false">175%</string>
-    <string name="scale_200" translatable="false">200%</string>
-    <string name="scale_250" translatable="false">250%</string>
-    <string name="scale_300" translatable="false">300%</string>
     <string name="field_colors">Цвета</string>
     <string name="depth_32">Максимальное качество (32 бита)</string>
     <string name="depth_24">True Color (24 бита)</string>
